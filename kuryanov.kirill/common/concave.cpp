@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace kuryanov
 {
@@ -62,4 +63,8 @@ void kuryanov::Concave::scale(double k)
 
   d_.x = cen_.x + (d_.x - cen_.x) * k;
   d_.y = cen_.y + (d_.y - cen_.y) * k;
+}
+kuryanov::Shape* kuryanov::Concave::clone() const
+{
+  return new Concave(*this);
 }

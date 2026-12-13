@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 kuryanov::Rectangle::Rectangle(double width, double height, point_t center):
   rect_{width, height, center}
@@ -32,4 +33,8 @@ void kuryanov::Rectangle::scale(double k)
 {
   rect_.height *= k;
   rect_.width *= k;
+}
+kuryanov::Shape* kuryanov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

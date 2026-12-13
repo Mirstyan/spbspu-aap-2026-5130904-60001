@@ -15,6 +15,7 @@ namespace kuryanov
     void move(double dx, double dy) override;
     void move(point_t oth) override;
     void scale(double k) override;
+    Shape* clone() const override;
   private:
     point_t a_;
     point_t b_;

@@ -14,6 +14,7 @@ namespace kuryanov
     virtual void move(double dx, double dy) = 0;
     virtual void move(point_t oth) = 0;
     virtual void scale(double k) = 0;
+    virtual Shape* clone() const = 0;
   };
 }
 
